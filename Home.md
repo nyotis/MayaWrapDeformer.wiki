@@ -1,4 +1,4 @@
-My Wrap Deformer basically deforms a high-resolution mesh based on one (or more) low-resolution polygonal mesh or NURBS surface. MayaCustomWrapDeformer is more robust and faster compared to the built-in Maya 2014 Wrap Deformer and simplifies/automates the rigging process. The implementation is based on the material presented at Autodesk's 2004 Maya MasterClasses series delivered at SIGGRAPH 2004 by Erik Miller and Paul Thuriot. The original code (copyright Autodesk) can be found at the Maya Techniques | Custom Character Toolkit. A short demo of MayaCustomWrapDeformer's capabilities is available at https://vimeo.com/86544144. Thanks to Jakub Krompolc for providing me with the Custom Character Toolkit DVD.
+mayaWrapDeformer essentially deforms a high-resolution mesh based on one (or more) low-resolution polygonal mesh or NURBS surface. It is more robust and faster compared to the built-in Maya 2014 Wrap Deformer and simplifies/automates the rigging process. The implementation is based on the material presented at Autodesk's 2004 Maya MasterClasses series delivered at SIGGRAPH 2004 by Erik Miller and Paul Thuriot. The original code (copyright Autodesk) can be found at the Maya Techniques | Custom Character Toolkit. A short demo of mayaWrapDeformer's capabilities is available at https://vimeo.com/86544144. Thanks to Jakub Krompolc for providing me with the Custom Character Toolkit DVD.
 
 
 * Primer on Deformers - aka Modifiers or Space-Warps.
@@ -19,7 +19,7 @@ Note that a cage is a polytope *not* a lattice.
 - Bounded Biharmonic weights, see [2].
 
 Space Deformations can handle arbitrary input (meshes -even non-manifold-, point sets, polygon soups). The complexity depends on the control object *NOT* the input surface. Deformations however, are only slightly aware of the shape being manipulated. Parts of the mesh with small Euclidean distances correspond to similar deformations. Local surface detail can be distorted and that's a top
-priority that MayaCustomWrapDeformer can handle.
+priority that mayaWrapDeformer can handle.
 
 Maya's 2014 most popular deformer is a lattice-based deformer, see latticeNoise.h.
 Maya's example deformers: latticeNoise.h, offsetNode.cpp, apiMeshShape.h
@@ -35,18 +35,19 @@ However, using a lattice as a control object has a number of drawbacks:
 One wrap deformer needs at least one wrap-influence and one wrap-base. Maya makes a copy of the influence object and uses it as a base. Wrap-influence objects are deformable objects themselves and, hence, subject to deformation by other deformers. Also, one can bind wrap-influence objects to a skeleton by a smooth or rigid skinning, so that wrap-influence objects influence the NURBS or
 polygonal surfaces that provide the character's skin (see Maya's help on _skinning with wrap deformers_).
 
-MayaCustomWrapDeformer is a wrap deformer (Dependency Graph Deformer) that deforms a wrap-base object (a high-res mesh) based on a single wrap-influence object (typically a low-res mesh). A wrap-base object is the object the user wants to deform, whereas a wrap-influence object (can be more than one) is the object that influences/drives the deformation. The shape of the wrap-influence(s) the user provides together with the user-defined transformations, determines the deformation applied to the wrap-base. Maya generates deformation effects based on the differences between the wrap-influence(s) and the wrap-base. Any difference in position, orientation, or scale between the wrap-base and the
+mayaWrapDeformer is a wrap deformer (Dependency Graph Deformer) that deforms a wrap-base object (a high-res mesh) based on a single wrap-influence object (typically a low-res mesh). A wrap-base object is the object the user wants to deform, whereas a wrap-influence object (can be more than one) is the object that influences/drives the deformation. The shape of the wrap-influence(s) the user provides together with the user-defined transformations, determines the deformation applied to the wrap-base. Maya generates deformation effects based on the differences between the wrap-influence(s) and the wrap-base. Any difference in position, orientation, or scale between the wrap-base and the
 wrap-influence(s) results in a deformation of the wrap-base.
 
 Just like with any other Maya deformer, the resolution and the topology of the wrap-influence mesh are not modified, only the positions of the points are changed. The position of the points the user selects are modified w.r.t. to the calculations inside the __deform()__ function. The built-in MPxDeformerNode
 internally handles this. The resolution of the wrap-influence affects the occuring deformations and the computational time.
 
-MayaCustomWrapDeformer relies on a global UV-parametrization of the input wrap-influence object(s), which comes for free for a model generated in Maya. A vector and a distance are assigned to each vertex of the wrap-base pointing from the UV-coord onto the wrap-influence object. UV coordinates, in contrast to XYZ, are intrinsic coordinates and artists can edit them in the same way they modify
+mayaWrapDeformer relies on a global UV-parametrization of the input wrap-influence object(s), which comes for free for a model generated in Maya. A vector and a distance are assigned to each vertex of the wrap-base pointing from the UV-coord onto the wrap-influence object. UV coordinates, in contrast to XYZ, are intrinsic coordinates and artists can edit them in the same way they modify
 vertex positions.
 
-MayaCustomWrapDeformer supports painted weights and the user can control their values interactively. This way the transitional influence between the wrap-influence and the wrap-base has a smooth fall off. Once painted weights are activated (routine needs to be commented-out, code re-compiled) use Paint Attributes Tool from Modify Menu for explicit control.
+mayaWrapDeformer supports painted weights and the user can control their values interactively. This way the transitional influence between the wrap-influence and the wrap-base has a smooth fall off. Once painted weights are activated (routine needs to be commented-out, code re-compiled) use Paint Attributes Tool from Modify Menu for explicit control.
 
 * Functionality
+
 The user feeds input geometry to the plug-in and applies the deformation module, which modifies the input and produces the desired output geometry.
 
 * Example of use
@@ -55,7 +56,7 @@ The user selects and deforms a number of vertices on the wrap-influence object a
 
 * Remarks
 
-Note that the topology of the mesh to be deformed should be known before-hand and should remain fixed before generating the deformer, i.e. the user should not change the resolution of the wrap-influence once the plug-in is loaded. Modifying the mesh once the deformer is implemented (for instance, by altering topological information that is mesh's connectivity) will lead to a crash or undefined behavior. This is not a real issue though: the user may modify the topology of the mesh after MayaCustomWrapDeformer is plugged into Maya, by unloading the deformer first, modify the topology of the deformable mesh and then load the deformer again.
+Note that the topology of the mesh to be deformed should be known before-hand and should remain fixed before generating the deformer, i.e. the user should not change the resolution of the wrap-influence once the plug-in is loaded. Modifying the mesh once the deformer is implemented (for instance, by altering topological information that is mesh's connectivity) will lead to a crash or undefined behavior. This is not a real issue though: the user may modify the topology of the mesh after mayaWrapDeformer is plugged into Maya, by unloading the deformer first, modify the topology of the deformable mesh and then load the deformer again.
 
 * Compilation
 
