@@ -1,28 +1,23 @@
-My Wrap Deformer basically deforms a high-resolution mesh based on one (or more) low-resolution polygonal mesh or NURBS surface. MayaCustomWrapDeformer is more robust and faster compared to the built-in Maya 2014 Wrap Deformer and simplifies/automates the rigging process. The implementation is based on the material presented at Autodesk's 2004 Maya MasterClasses series delivered at SIGGRAPH 2004 by Erik Miller and Paul Thuriot. The original code (copyright Autodesk) can be found at the Maya Techniques | Custom Character Toolkit. A short demo of MayaCustomWrapDeformer's capabilities is available at http://goo.gl/TMpOb. Thanks to Jakub Krompolc for providing me with the Custom Character Toolkit DVD.
+My Wrap Deformer basically deforms a high-resolution mesh based on one (or more) low-resolution polygonal mesh or NURBS surface. MayaCustomWrapDeformer is more robust and faster compared to the built-in Maya 2014 Wrap Deformer and simplifies/automates the rigging process. The implementation is based on the material presented at Autodesk's 2004 Maya MasterClasses series delivered at SIGGRAPH 2004 by Erik Miller and Paul Thuriot. The original code (copyright Autodesk) can be found at the Maya Techniques | Custom Character Toolkit. A short demo of MayaCustomWrapDeformer's capabilities is available at https://vimeo.com/86544144. Thanks to Jakub Krompolc for providing me with the Custom Character Toolkit DVD.
 
-=---------------------------------------------------- Primer on Deformers -----=
-(aka Modifiers or Space-Warps)
-Feel free to skip if you know the basics. This introduction integrates a
-combination of others people influential work [6] and Maya's API technical notes
-available online, I claim no copyright.
-Deformers are used for manipulating (when modelling) or driving (when animating)
-low-level components of target geometry. Deformer Nodes are a subset of
-Dependency Graph Nodes. Depending on the geometric primitive used, deformers move
-selected vertices of polygonal meshes in new locations, whereas for NURBS curves
-and surfaces they move around in space vertices that correspond to control points.
+
+* Primer on Deformers - aka Modifiers or Space-Warps.
+This introduction integrates a combination of others people influential work [6] and Maya's API technical notes available online, I claim no copyright.
+
+Deformers are used for manipulating or driving in modelling or animation respectively low-level components of target geometry. Deformer Nodes are a subset of Dependency Graph Nodes. Depending on the geometric primitive used, deformers move selected vertices of polygonal meshes in new locations, whereas for NURBS curves and surfaces they move around in space vertices that correspond to control points.
+
 Available techniques (most of them or their modifications used in production):
 - Space Deformation [1],
 - Freeform Deformation,
 - Wires [4],
-- Handle metaphor -> volumetric energy minimization (Radial Basis Functions,
-Botsch05)
+- Handle metaphor -> volumetric energy minimization (Radial Basis Functions, Botsch05)
 - Cage-based manipulation (crude version of the input shape, Ju 2005).
 Note that a cage is a polytope *not* a lattice.
 - Mean-value/Harmonic/Green coordinates
 (instead of Green coordinates, Weber EG09 used holomorphic functions).
-- Mesh segmentation coupled with structured mean value coordinates and heat
-diffusion, see [3].
+- Mesh segmentation coupled with structured mean value coordinates and heat diffusion, see [3].
 - Bounded Biharmonic weights, see [2].
+
 Space Deformations can handle arbitrary input (meshes -even non-manifold-,
 point sets, polygon soups). The complexity depends on the control object *NOT*
 the input surface. Deformations however, are only slightly aware of the shape
