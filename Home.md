@@ -18,7 +18,8 @@ mayaWrapDeformer supports painted weights and the user can control their values 
 
 The user feeds input geometry to the plug-in and applies the deformation module, which modifies the input and produces the desired output geometry.
 
-* Example of use
+*  Example of use
+#### Example of use
 
 The user selects and deforms a number of vertices on the wrap-influence object and the plug-in automatically computes the deformed positions of the wrap-base. The order of selection _is_ important. Alternatively, I modified a MEL script written by Erick Miller so that the user gets troubleshooting info when she picks the wrap-influence and wrap-base in the wrong order, or selects an unsupported polygonal format.
 
