@@ -1,2 +1,2 @@
-Jakub Krompolc, as for 2015 with MPC http://syntetik.blogspot.co.uk/.   
-Pablo Grillo, as for 2015 with Framestore.
+[Jakub Krompolc](http://syntetik.blogspot.co.uk/), with MPC (as for 2015).   
+Pablo Grillo, with Framestore (as for 2015).
