@@ -1,4 +1,4 @@
-mayaWrapDeformer simplifies rigging, is more robust and faster compared to Maya's 2014 built-in Wrap Deformer. The Maya C++ API implementation is based on the material presented at [1]. It deforms a high-resolution mesh based on one or more low-resolution polygonal mesh(es) or NURBS surface(s). The original code (copyright Autodesk) can be found at the Maya Techniques | Custom Character Toolkit. A short demo of mayaWrapDeformer's capabilities is available at https://vimeo.com/86544144. for providing me with the Custom Character Toolkit DVD.
+mayaWrapDeformer is faster and more robust compared to Maya's 2014 built-in Wrap Deformer. Current Maya C++ API implementation is based on the material presented at [1]. It deforms a high-resolution mesh based on one or more low-resolution polygonal mesh(es) or NURBS surface(s).
 
 
 * Primer on Deformers - aka Modifiers or Space-Warps.
