@@ -14,20 +14,19 @@ vertex positions.
 
 mayaWrapDeformer supports painted weights and the user can control their values interactively. This way the transitional influence between the wrap-influence and the wrap-base has a smooth fall off. Once painted weights are activated (routine needs to be commented-out, code re-compiled) use Paint Attributes Tool from Modify Menu for explicit control.
 
-* Functionality
+# Functionality
 
 The user feeds input geometry to the plug-in and applies the deformation module, which modifies the input and produces the desired output geometry.
 
-*  Example of use
-#### Example of use
+## Example of use
 
 The user selects and deforms a number of vertices on the wrap-influence object and the plug-in automatically computes the deformed positions of the wrap-base. The order of selection _is_ important. Alternatively, I modified a MEL script written by Erick Miller so that the user gets troubleshooting info when she picks the wrap-influence and wrap-base in the wrong order, or selects an unsupported polygonal format.
 
-* Remarks
+### Remarks
 
 The topology of the mesh to be deformed should be known in advance and remain fixed before one generates the deformer. That is, the rigger should not change the resolution of the wrap-influence once the plug-in is loaded otherwise the behavior is undefined. This is not a real issue though: the user may modify the topology of the mesh after mayaWrapDeformer is plugged into Maya, by unloading the deformer first, modify the topology of the deformable mesh and then load the deformer again.
 
-* Compilation
+#### Compilation
 
 The plug-in is implemented exclusively in Maya's C++ API favouring performance and robustness. I compiled the source for Maya 2012 on Mac OSX (Snow Leopard) with g++ 4.2.1(Maya 2011 plug-ins need to be compiled with g++ 4.0, which is not available via macports and did not really want to build g++ 4.0 from source) having modified 'buildconfig' and 'makefile' courtesy Autodesk in order to get the necessary *.bundle directly without an intermediate xcodeproj. Note that Maya's 2010 version and upcoming ones were re-built from scratch with Qt for implementing better & user-friendlier GUI's so favouring Qmake instead of Cmake for platform-independent builds seems like a better choice.
 Finally, I used the terminal shell app that ships with Maya so that I didn't have to manually configure environment values like MAYA_LOCATION.
