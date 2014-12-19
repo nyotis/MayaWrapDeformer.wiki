@@ -32,14 +32,14 @@ The plug-in is implemented exclusively in Maya's C++ API favouring performance a
 Finally, I used the terminal shell app that ships with Maya so that I didn't have to manually configure environment values like MAYA_LOCATION.
 
 
-* Tests
+#####  Tests
 
 The plug-in is tested for a wrap-influence (low-res mesh) consisting of max ~8,7K vertices. Note that this number only depicts the largest tested threshold and the plug-in might work for wrap-influence meshes of higher resolution. This is in contrast to the built-in wrap which consists of max 1024 vertices (this, however, needs verification by Autodesk).
 Keep in mind though, that since the wrap-influence is the low-res mesh that drives the deformation, there is no practical merit of using an influence consisting of more than a few thousand vertices.
 As for the wrap-base, complicated cases were effectively treated, i.e. the plug-in was tested for a wrap-base of ~100K vertices, close to the typical size of a 3D mesh used in production. Note that the
 resolution of the wrap-influence mesh obviously affects plug-in's loading and computational time.
 
-* Revision History
+###### Revision History
 
 - 19  Dec 2014, updated Wiki
 - 30 June 2012, Documentation
@@ -47,7 +47,7 @@ resolution of the wrap-influence mesh obviously affects plug-in's loading and co
 - 31 July 2011, fixed a bug causing a run-time crash.
 - 24 June 2011, finished a toy-version of the wrap deformer for Maya 2011 on Fedora Linux.
 
-* Extensions
+####### Extensions
 
 - 2015, TODO build for Maya 2015 and compare with built-in Shrink Wrap Deformer
 - As for 2012, Maya's routines for nearest points and normal computations were notoriously buggy. I am not aware of any other reasonable alternatives.
