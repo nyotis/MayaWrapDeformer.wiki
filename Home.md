@@ -1,7 +1,6 @@
-mayaWrapDeformer is faster and more robust compared to Maya's 2014 built-in Wrap Deformer. Current Maya C++ API implementation is based on the material presented at [1]. It deforms a high-resolution mesh based on one or more low-resolution polygonal mesh(es) or NURBS surface(s).
+Implementation is based on the material presented at [1]. mayaWrapDeformer performs faster and more robustly compared to Maya's 2014 built-in Wrap Deformer. It deforms a high-resolution mesh based on one or more low-resolution polygonal mesh(es) or NURBS surface(s).
 
-
-* Primer on Deformers - aka Modifiers or Space-Warps.
+\* Primer on Deformers - aka Modifiers or Space-Warps.
 This introduction integrates a combination of others people influential work [6] and Maya's API technical notes available online, I claim no copyright.
 
 Deformers are used for manipulating or driving in modelling or animation respectively low-level components of target geometry. Deformer Nodes are a subset of Dependency Graph Nodes. Depending on the geometric primitive used, deformers move selected vertices of polygonal meshes in new locations, whereas for NURBS curves and surfaces they move around in space vertices that correspond to control points.
