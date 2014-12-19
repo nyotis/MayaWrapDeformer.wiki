@@ -49,7 +49,7 @@ resolution of the wrap-influence mesh obviously affects plug-in's loading and co
 
 ### Extensions
 
-- 2015, TODO build for Maya 2015 and compare with built-in Shrink Wrap Deformer
+- 2015, TODO build for Maya 2015 and compare with built-in [Shrink Wrap Deformer](http://knowledge.autodesk.com/support/maya-lt/learn-explore/caas/CloudHelp/cloudhelp/2015/ENU/MayaLT/files/Create-ShrinkWrap-htm.html)
 - As for 2012, Maya's routines for nearest points and normal computations were notoriously buggy. I am not aware of any other reasonable alternatives.
 - Alternative routines for getting faster access to the Input Geometry MObject, by Chad Vernon see http://goo.gl/Td3Yy.
 
