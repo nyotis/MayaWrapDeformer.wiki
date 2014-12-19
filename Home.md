@@ -24,7 +24,7 @@ The user selects and deforms a number of vertices on the wrap-influence object a
 
 * Remarks
 
-Note that the topology of the mesh to be deformed should be known before-hand and should remain fixed before generating the deformer, i.e. the user should not change the resolution of the wrap-influence once the plug-in is loaded. Modifying the mesh once the deformer is implemented (for instance, by altering topological information that is mesh's connectivity) will lead to a crash or undefined behavior. This is not a real issue though: the user may modify the topology of the mesh after mayaWrapDeformer is plugged into Maya, by unloading the deformer first, modify the topology of the deformable mesh and then load the deformer again.
+The topology of the mesh to be deformed should be known in advance and remain fixed before one generates the deformer. That is, the rigger should not change the resolution of the wrap-influence once the plug-in is loaded otherwise the behavior is undefined. This is not a real issue though: the user may modify the topology of the mesh after mayaWrapDeformer is plugged into Maya, by unloading the deformer first, modify the topology of the deformable mesh and then load the deformer again.
 
 * Compilation
 
