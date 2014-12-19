@@ -1,36 +1,5 @@
 Implementation is based on the material presented at [1]. mayaWrapDeformer performs faster and more robustly compared to Maya's 2014 built-in Wrap Deformer. It deforms a high-resolution mesh based on one or more low-resolution polygonal mesh(es) or NURBS surface(s).
 
-\* Primer on Deformers - aka Modifiers or Space-Warps.
-This introduction integrates a combination of others people influential work [6] and Maya's API technical notes available online, I claim no copyright.
-
-Deformers are used for manipulating or driving in modelling or animation respectively low-level components of target geometry. Deformer Nodes are a subset of Dependency Graph Nodes. Depending on the geometric primitive used, deformers move selected vertices of polygonal meshes in new locations, whereas for NURBS curves and surfaces they move around in space vertices that correspond to control points.
-
-Available techniques (most of them or their modifications used in production):
-- Space Deformation [1],
-- Freeform Deformation,
-- Wires [4],
-- Handle metaphor -> volumetric energy minimization (Radial Basis Functions, Botsch05)
-- Cage-based manipulation (crude version of the input shape, Ju 2005).
-Note that a cage is a polytope *not* a lattice.
-- Mean-value/Harmonic/Green coordinates
-(instead of Green coordinates, Weber EG09 used holomorphic functions).
-- Mesh segmentation coupled with structured mean value coordinates and heat diffusion, see [3].
-- Bounded Biharmonic weights, see [2].
-
-Space Deformations can handle arbitrary input (meshes -even non-manifold-, point sets, polygon soups). The complexity depends on the control object *NOT* the input surface. Deformations however, are only slightly aware of the shape being manipulated. Parts of the mesh with small Euclidean distances correspond to similar deformations. Local surface detail can be distorted and that's a top
-priority that mayaWrapDeformer can handle.
-
-Maya's 2014 most popular deformer is a lattice-based deformer, see latticeNoise.h.
-Maya's example deformers: latticeNoise.h, offsetNode.cpp, apiMeshShape.h
-
-However, using a lattice as a control object has a number of drawbacks:
-- it makes manipulation difficult (non-intuitive),
-- the control object is not (necessarily) related to the shape of the edited object,
-- parts of the shape in Euclidean proximity always deform similarly, even if they are geodesically far.
-
-
-* Primer on Wrap Deformers
-
 One wrap deformer needs at least one wrap-influence and one wrap-base. Maya makes a copy of the influence object and uses it as a base. Wrap-influence objects are deformable objects themselves and, hence, subject to deformation by other deformers. Also, one can bind wrap-influence objects to a skeleton by a smooth or rigid skinning, so that wrap-influence objects influence the NURBS or
 polygonal surfaces that provide the character's skin (see Maya's help on _skinning with wrap deformers_).
 
@@ -87,12 +56,13 @@ on Fedora Linux.
 - Alternative routines for getting faster access to the Input Geometry MObject, by Chad Vernon see http://goo.gl/Td3Yy.
 
 * References
-[1] Barr, A. H., Global and Local Deformations of Solid Primitives, Proceedings of SIGGRAPH ‘84, Computer Graphics 18, 3 (July 1984), 21-30.
-[2] Alec Jacobson and Ilya Baran and Jovan Popovi{\'{c}} and Olga Sorkine, Bounded Biharmonic Weights for Real-Time Deformation, Proceedings of ACM SIGGRAPH 2011, 30(4), pp. 78:1--78:8, 2011.
-[3] Miller, Erick and Lin, Chung-An and Lee, Gene S., iBind: smooth indirect binding using segmented thin-layers, SIGGRAPH 2009:Talks, 73:1--73:1, 2009.
-[4] K. Singh & E. Fiume. Wires: A Geometric Deformation Technique, ACM SIGGRAPH, Computer Graphics, pp. 405-414 (July 1998).
-[5] K. Singh & E. Kokkevis, Skinning Characters using Surface-Oriented Free-Form Deformations, Proceedings of Graphics Interface, pp. 35--42, 2000.
-[6] Sorkine, O. and Botsch, M. 2009. Tutorial: Interactive Shape Modeling and Deformation. EUROGRAPHICS (2009).
+[1] Barr, A. H., Global and Local Deformations of Solid Primitives, Proceedings of SIGGRAPH ‘84, Computer Graphics 18, 3 (July 1984), 21-30.  
+[2] Alec Jacobson and Ilya Baran and Jovan Popovi{\'{c}} and Olga Sorkine, Bounded Biharmonic Weights for Real-Time Deformation, Proceedings of ACM SIGGRAPH 2011, 30(4), pp. 78:1--78:8, 2011.  
+[3] Miller, Erick and Lin, Chung-An and Lee, Gene S., iBind: smooth indirect binding using segmented thin-layers, SIGGRAPH 2009:Talks, 73:1--73:1, 2009.  
+[4] K. Singh & E. Fiume. Wires: A Geometric Deformation Technique, ACM SIGGRAPH, Computer Graphics, pp. 405-414 (July 1998).  
+[5] K. Singh & E. Kokkevis, Skinning Characters using Surface-Oriented Free-Form Deformations, Proceedings of Graphics Interface, pp. 35--42, 2000.  
+[6] Sorkine, O. and Botsch, M. 2009. Tutorial: Interactive Shape Modeling and Deformation. EUROGRAPHICS (2009).  
 [1] Erik Miller and Paul Thuriot Hyper-Real Facial & Body Rigging.
 Autodesk's Maya MasterClass series, SIGGRAPH 2004 by Erik Miller and Paul Thuriot http://usa.autodesk.com/adsk/servlet/item?linkID=14271594&id=6871948&siteID=123112
 (Custom Character Toolkit DVD)
+http://video.wired.com/watch/exclusive-the-science-of-interstellar-wired
