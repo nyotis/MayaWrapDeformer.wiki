@@ -1,5 +1,7 @@
 Implementation is based on the material presented at [1]. mayaWrapDeformer performs faster and more robustly compared to Maya's 2014 built-in Wrap Deformer. It deforms a high-resolution mesh based on one or more low-resolution polygonal mesh(es) or NURBS surface(s).
 
+![sdsd](http://nikyotis.xyz/githubImages/nyotis-github.png)
+
 One wrap deformer needs at least one wrap-influence and one wrap-base. Maya makes a copy of the influence object and uses it as a base. Wrap-influence objects are deformable objects themselves and, hence, subject to deformation by other deformers. Also, one can bind wrap-influence objects to a skeleton by a smooth or rigid skinning, so that wrap-influence objects influence the NURBS or
 polygonal surfaces that provide the character's skin (see Maya's help on _skinning with wrap deformers_).
 
