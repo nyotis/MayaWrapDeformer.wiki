@@ -41,17 +41,15 @@ resolution of the wrap-influence mesh obviously affects plug-in's loading and co
 
 * Revision History
 
-- TODO, compare with Maya's 2015 Shrink Wrap Deformer
-- 01  Dec 2014, moved README.txt to Wiki
+- 19  Dec 2014, updated Wiki
 - 30 June 2012, Documentation
 - 15 June 2012, compiled on Mac OSX (Snow Leopard) with g++ 4.2.1 for Maya 2012.
 - 31 July 2011, fixed a bug causing a run-time crash.
-- 24 June 2011, finished a toy-version of the wrap deformer for Maya 2011
-on Fedora Linux.
+- 24 June 2011, finished a toy-version of the wrap deformer for Maya 2011 on Fedora Linux.
 
 * Extensions
 
-- Apply Multi-threading
+- 2015, TODO build for Maya 2015 and compare with built-in Shrink Wrap Deformer
 - As for 2012, Maya's routines for nearest points and normal computations were notoriously buggy. I am not aware of any other reasonable alternatives.
 - Alternative routines for getting faster access to the Input Geometry MObject, by Chad Vernon see http://goo.gl/Td3Yy.
 
