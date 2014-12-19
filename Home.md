@@ -62,6 +62,6 @@ resolution of the wrap-influence mesh obviously affects plug-in's loading and co
 [5] K. Singh & E. Kokkevis, Skinning Characters using Surface-Oriented Free-Form Deformations, Proceedings of Graphics Interface, pp. 35--42, 2000.  
 [6] Sorkine, O. and Botsch, M. 2009. Tutorial: Interactive Shape Modeling and Deformation. EUROGRAPHICS (2009).  
 [1] Erik Miller and Paul Thuriot Hyper-Real Facial & Body Rigging.
-Autodesk's Maya MasterClass series, SIGGRAPH 2004 by Erik Miller and Paul Thuriot http://usa.autodesk.com/adsk/servlet/item?linkID=14271594&id=6871948&siteID=123112
+Autodesk's [Maya MasterClass](http://usa.autodesk.com/adsk/servlet/item?linkID=14271594&id=6871948&siteID=123112) series, SIGGRAPH 2004 by Erik Miller and Paul Thuriot http://usa.autodesk.com/adsk/servlet/item?linkID=14271594&id=6871948&siteID=123112
 (Custom Character Toolkit DVD)
 http://video.wired.com/watch/exclusive-the-science-of-interstellar-wired
