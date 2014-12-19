@@ -1,4 +1,4 @@
-mayaWrapDeformer essentially deforms a high-resolution mesh based on one (or more) low-resolution polygonal mesh or NURBS surface. It is more robust and faster compared to the built-in Maya 2014 Wrap Deformer and simplifies/automates the rigging process. The implementation is based on the material presented at Autodesk's 2004 Maya MasterClasses series delivered at SIGGRAPH 2004 by Erik Miller and Paul Thuriot. The original code (copyright Autodesk) can be found at the Maya Techniques | Custom Character Toolkit. A short demo of mayaWrapDeformer's capabilities is available at https://vimeo.com/86544144. Thanks to Jakub Krompolc for providing me with the Custom Character Toolkit DVD.
+mayaWrapDeformer simplifies rigging, is more robust and faster compared to Maya's 2014 built-in Wrap Deformer. The Maya C++ API implementation is based on the material presented at [1]. It deforms a high-resolution mesh based on one or more low-resolution polygonal mesh(es) or NURBS surface(s). The original code (copyright Autodesk) can be found at the Maya Techniques | Custom Character Toolkit. A short demo of mayaWrapDeformer's capabilities is available at https://vimeo.com/86544144. for providing me with the Custom Character Toolkit DVD.
 
 
 * Primer on Deformers - aka Modifiers or Space-Warps.
@@ -94,3 +94,6 @@ on Fedora Linux.
 [4] K. Singh & E. Fiume. Wires: A Geometric Deformation Technique, ACM SIGGRAPH, Computer Graphics, pp. 405-414 (July 1998).
 [5] K. Singh & E. Kokkevis, Skinning Characters using Surface-Oriented Free-Form Deformations, Proceedings of Graphics Interface, pp. 35--42, 2000.
 [6] Sorkine, O. and Botsch, M. 2009. Tutorial: Interactive Shape Modeling and Deformation. EUROGRAPHICS (2009).
+[1] Erik Miller and Paul Thuriot Hyper-Real Facial & Body Rigging.
+Autodesk's Maya MasterClass series, SIGGRAPH 2004 by Erik Miller and Paul Thuriot http://usa.autodesk.com/adsk/servlet/item?linkID=14271594&id=6871948&siteID=123112
+(Custom Character Toolkit DVD)
