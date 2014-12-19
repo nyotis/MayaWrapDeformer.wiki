@@ -34,9 +34,11 @@ Finally, I used the terminal shell app that ships with Maya so that I didn't hav
 
 ### Tests
 
-The plug-in is tested for a wrap-influence (low-res mesh) consisting of maximum ~8,7K vertices - it might work for an influence meshes of higher resolution. As for 2012, Maya's built-in Wrap deformer maximum limit was max 1024 vertices. Note that  
-1. typically there is no practical merit of having an influence with more than a few thousand vertices.
-2. the resolution of the wrap-influence mesh obviously affects plug-in's loading and computational time.  
+The plug-in is tested for a wrap-influence (low-res mesh) consisting of maximum ~8,7K vertices - it might work for an influence meshes of higher resolution. As for 2012, Maya's built-in Wrap deformer maximum limit was max 1024 vertices. Note that:   
+
+1. Typically there is no practical merit of having an influence with more than a few thousand vertices.
+2. The resolution of the wrap-influence affects plug-in's loading and computational time.  
+  
 Regarding the wrap-base, the plug-in was tested for a wrap-base of ~100K vertices, close to the typical size of a 3D mesh used in production.
 
 ### Revision History
