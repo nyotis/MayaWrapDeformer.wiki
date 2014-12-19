@@ -18,7 +18,7 @@ mayaWrapDeformer supports painted weights and the user can control their values 
 
 The user feeds input geometry to the plug-in and applies the deformation module, which modifies the input and produces the desired output geometry.
 
-## Example of use
+### Example of use
 
 The user selects and deforms a number of vertices on the wrap-influence object and the plug-in automatically computes the deformed positions of the wrap-base. The order of selection _is_ important. Alternatively, I modified a MEL script written by Erick Miller so that the user gets troubleshooting info when she picks the wrap-influence and wrap-base in the wrong order, or selects an unsupported polygonal format.
 
@@ -26,20 +26,20 @@ The user selects and deforms a number of vertices on the wrap-influence object a
 
 The topology of the mesh to be deformed should be known in advance and remain fixed before one generates the deformer. That is, the rigger should not change the resolution of the wrap-influence once the plug-in is loaded otherwise the behavior is undefined. This is not a real issue though: the user may modify the topology of the mesh after mayaWrapDeformer is plugged into Maya, by unloading the deformer first, modify the topology of the deformable mesh and then load the deformer again.
 
-# Build Instructions
+### Build Instructions
 
 The plug-in is implemented exclusively in Maya's C++ API favouring performance and robustness. I compiled the source for Maya 2012 on Mac OSX (Snow Leopard) with g++ 4.2.1(Maya 2011 plug-ins need to be compiled with g++ 4.0, which is not available via macports and did not really want to build g++ 4.0 from source) having modified 'buildconfig' and 'makefile' courtesy Autodesk in order to get the necessary *.bundle directly without an intermediate xcodeproj. Note that Maya's 2010 version and upcoming ones were re-built from scratch with Qt for implementing better & user-friendlier GUI's so favouring Qmake instead of Cmake for platform-independent builds is a better choice considering Maya's dependency on Qt for GUI creation.
 Finally, I used the terminal shell app that ships with Maya so that I didn't have to manually configure environment values like MAYA_LOCATION.
 
 
-#  Tests
+### Tests
 
 The plug-in is tested for a wrap-influence (low-res mesh) consisting of max ~8,7K vertices. Note that this number only depicts the largest tested threshold and the plug-in might work for wrap-influence meshes of higher resolution. This is in contrast to the built-in wrap which consists of max 1024 vertices (this, however, needs verification by Autodesk).
 Keep in mind though, that since the wrap-influence is the low-res mesh that drives the deformation, there is no practical merit of using an influence consisting of more than a few thousand vertices.
 As for the wrap-base, complicated cases were effectively treated, i.e. the plug-in was tested for a wrap-base of ~100K vertices, close to the typical size of a 3D mesh used in production. Note that the
 resolution of the wrap-influence mesh obviously affects plug-in's loading and computational time.
 
-# Revision History
+### Revision History
 
 - 19  Dec 2014, updated Wiki
 - 30 June 2012, Documentation
@@ -47,13 +47,14 @@ resolution of the wrap-influence mesh obviously affects plug-in's loading and co
 - 31 July 2011, fixed a bug causing a run-time crash.
 - 24 June 2011, finished a toy-version of the wrap deformer for Maya 2011 on Fedora Linux.
 
-####### Extensions
+### Extensions
 
 - 2015, TODO build for Maya 2015 and compare with built-in Shrink Wrap Deformer
 - As for 2012, Maya's routines for nearest points and normal computations were notoriously buggy. I am not aware of any other reasonable alternatives.
 - Alternative routines for getting faster access to the Input Geometry MObject, by Chad Vernon see http://goo.gl/Td3Yy.
 
-* References
+### References
+
 [1] Barr, A. H., Global and Local Deformations of Solid Primitives, Proceedings of SIGGRAPH ‘84, Computer Graphics 18, 3 (July 1984), 21-30.  
 [2] Alec Jacobson and Ilya Baran and Jovan Popovi{\'{c}} and Olga Sorkine, Bounded Biharmonic Weights for Real-Time Deformation, Proceedings of ACM SIGGRAPH 2011, 30(4), pp. 78:1--78:8, 2011.  
 [3] Miller, Erick and Lin, Chung-An and Lee, Gene S., iBind: smooth indirect binding using segmented thin-layers, SIGGRAPH 2009:Talks, 73:1--73:1, 2009.  
