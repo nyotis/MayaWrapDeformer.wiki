@@ -43,6 +43,7 @@ Regarding the wrap-base, the plug-in was tested for a wrap-base of ~100K vertice
 
 ### Revision History
 
+- 21 July 2015, added part of the source
 - 19  Dec 2014, updated Wiki
 - 30 June 2012, Documentation
 - 15 June 2012, compiled on Mac OSX (Snow Leopard) with g++ 4.2.1 for Maya 2012.
