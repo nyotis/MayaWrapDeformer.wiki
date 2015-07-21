@@ -1,0 +1,1 @@
+![Primitive debugging](http://nikyotis.xyz/githubImages/mayaWrapDeformer/Screenshot.png)
