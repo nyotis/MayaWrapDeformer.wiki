@@ -1,3 +1,5 @@
+from built_in_wrap.cpp
+
 =- Load the skinShapeDeformer.bundle (in skinShape_inspired_wrap)
 select property
 Sript Editor -> Load Sript skinShapeDeformer.mel
