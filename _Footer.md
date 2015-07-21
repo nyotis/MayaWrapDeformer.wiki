@@ -1,6 +1,6 @@
 Status: 
 Currently the plug-in is compiled and linked properly (I get no warnings, 
-I compile with all warning activated). 
+I compile with all warning activated).
 (Maya does not throw errors, it just returns a error status*. That means one 
 needs to check the status of each and every maya function, but this is just a 
 alternate implementation of throwing errors. A segmentation fault is not really 
