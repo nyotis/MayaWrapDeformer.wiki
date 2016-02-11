@@ -1,5 +1,5 @@
-[Jakub Krompolc](http://syntetik.blogspot.co.uk/), with MPC (as for 2015).   
-Pablo Grillo, with Framestore (as for 2015).
-
-Alexis Casas
-Benoit Leveau
+* [Jakub Krompolc](http://www.jakubkrompolc.net), Rigging TD at Framestore.   
+* Pablo Grillo, Animation Supervisor at Framestore (as for 2015).
+* Benoit Leveau, Milk VFX. 
+* Alexis Casas.
+* Michael Eames, ILM VFX.
