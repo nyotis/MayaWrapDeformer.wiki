@@ -60,4 +60,5 @@ Regarding the wrap-base, the plug-in was tested for a wrap-base of ~100K vertice
 
 [*] Alec Jacobson, Zhigang Deng, J.P. Lewis, [Skinning: Real-time Shape Deformation](http://skinning.org/), ACM SIGGRAPH 2014 Course   
 [1] Erick Miller and Paul Thuriot, Hyper-Real Facial & Body Rigging.   
-Autodesk's [Maya MasterClass](http://usa.autodesk.com/adsk/servlet/item?linkID=14271594&id=6871948&siteID=123112) series, Custom Character Toolkit DVD, SIGGRAPH 2004.
+Autodesk's [Maya MasterClass](http://usa.autodesk.com/adsk/servlet/item?linkID=14271594&id=6871948&siteID=123112) series, Custom Character Toolkit DVD, SIGGRAPH 2004. 
+Check https://www.goodreads.com/book/show/2895109-maya-hyper-realistic-creature-creation-with-dvd 
